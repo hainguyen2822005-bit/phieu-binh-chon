@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+App_Data/
+ProjectAwards.db
+ProjectAwards.db-shm
+ProjectAwards.db-wal
+wwwroot/uploads/

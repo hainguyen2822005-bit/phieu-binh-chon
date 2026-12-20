@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký tài khoản - PROJECT AWARDS</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <header class="sticky-top" id="appHeader"></header>
+
+    <main class="container my-4 flex-grow-1">
+        <div class="row justify-content-center my-4">
+            <div class="col-lg-6 col-md-8">
+                <div class="surface-card p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold mb-1" style="color:var(--navy-900);">Đăng ký tài khoản Sinh viên</h2>
+                        <p class="text-muted small mb-0">Tạo tài khoản để tham gia bình chọn dự án yêu thích</p>
+                    </div>
+
+                    <form id="registerForm">
+                        <div id="registerError" class="alert alert-danger py-2 small d-none"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="regUsername" class="form-label fw-semibold">Tên đăng nhập</label>
+                                <input type="text" id="regUsername" class="form-control" placeholder="vd: nguyendat" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="regStudentCode" class="form-label fw-semibold">Mã sinh viên</label>
+                                <input type="text" id="regStudentCode" class="form-control" placeholder="vd: SV2026999" required />
+                            </div>
+                            <div class="col-12">
+                                <label for="regFullName" class="form-label fw-semibold">Họ và tên</label>
+                                <input type="text" id="regFullName" class="form-control" placeholder="Nhập đầy đủ họ tên" required />
+                            </div>
+                            <div class="col-12">
+                                <label for="regEmail" class="form-label fw-semibold">Email</label>
+                                <input type="email" id="regEmail" class="form-control" placeholder="email@student.edu.vn" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="regPassword" class="form-label fw-semibold">Mật khẩu</label>
+                                <input type="password" id="regPassword" class="form-control" placeholder="Tối thiểu 6 ký tự" minlength="6" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="regConfirmPassword" class="form-label fw-semibold">Xác nhận mật khẩu</label>
+                                <input type="password" id="regConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" minlength="6" required />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold mt-4 rounded-3">Tạo tài khoản</button>
+                        <div class="text-center mt-3">
+                            <a href="login.html" class="small text-decoration-none">Đã có tài khoản? Đăng nhập ngay</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="globalToastContainer" style="z-index: 1080;"></div>
+    <footer class="footer-awards py-4 mt-5" id="appFooter"></footer>
+
+    <script src="lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/common.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            PAUI.renderChrome('register');
+            document.getElementById('registerForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const errEl = document.getElementById('registerError');
+                errEl.classList.add('d-none');
+
+                const password = document.getElementById('regPassword').value;
+                const confirmPassword = document.getElementById('regConfirmPassword').value;
+                if (password !== confirmPassword) {
+                    errEl.textContent = 'Mật khẩu xác nhận không khớp.';
+                    errEl.classList.remove('d-none');
+                    return;
+                }
+
+                const res = PAStore.register({
+                    username: document.getElementById('regUsername').value,
+                    studentCode: document.getElementById('regStudentCode').value,
+                    fullName: document.getElementById('regFullName').value,
+                    email: document.getElementById('regEmail').value,
+                    password
+                });
+
+                if (!res.success) {
+                    errEl.textContent = res.message;
+                    errEl.classList.remove('d-none');
+                    return;
+                }
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>

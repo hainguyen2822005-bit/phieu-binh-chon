@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triển lãm &amp; Bình chọn - PROJECT AWARDS</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <header class="sticky-top" id="appHeader"></header>
+
+    <main class="container my-4 flex-grow-1" id="homeMain">
+        <div id="heroContainer"></div>
+
+        <!-- 2-SHEET SWITCHER (KHÔNG RELOAD TRANG) -->
+        <div class="sheet-switcher mb-4" role="tablist" aria-label="Chuyển đổi Sheet">
+            <button type="button" class="sheet-tab-btn active" data-sheet-target="sheet-01" role="tab">
+                <div>
+                    <div class="sheet-label">SHEET 01</div>
+                    <div class="sheet-title">TRIỂN LÃM VÀ BÌNH CHỌN DỰ ÁN</div>
+                </div>
+                <span class="badge bg-primary rounded-pill px-3 py-2" id="sheet01CountBadge">16 Dự án</span>
+            </button>
+            <button type="button" class="sheet-tab-btn" data-sheet-target="sheet-02" role="tab">
+                <div>
+                    <div class="sheet-label">SHEET 02</div>
+                    <div class="sheet-title">ĐÁNH GIÁ THÀNH VIÊN VÀ CHẤM ĐIỂM DỰ ÁN</div>
+                </div>
+                <span class="badge bg-info text-dark rounded-pill px-3 py-2">Khu vực A &amp; B</span>
+            </button>
+        </div>
+
+        <!-- ==================== SHEET 01 ==================== -->
+        <section id="sheet-01" class="sheet-panel active">
+            <div class="surface-card p-3 mb-4">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-5">
+                        <input type="text" id="projectSearchInput" class="form-control" placeholder="Tìm theo mã (PRJ-01), tên dự án, nhóm, công nghệ..." />
+                    </div>
+                    <div class="col-md-4">
+                        <select id="projectCategoryFilter" class="form-select">
+                            <option value="">Tất cả lĩnh vực</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="projectSortSelect" class="form-select">
+                            <option value="order">Sắp xếp: Mã dự án (PRJ-01 → 16)</option>
+                            <option value="votes">Sắp xếp: Phiếu bình chọn cao nhất</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="votingNoticeContainer"></div>
+            </div>
+
+            <div class="row g-4" id="projectsGrid"></div>
+
+            <!-- Thống kê Bình chọn & Giải nhất Dự án -->
+            <div class="surface-card p-4 mt-5">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                    <div>
+                        <h2 class="h4 fw-bold mb-1" style="color:var(--navy-900);">Thống kê Bình chọn &amp; Giải nhất Bình chọn</h2>
+                        <p class="text-muted small mb-0">Cập nhật trực tiếp từ phiếu bình chọn hợp lệ (Tổng: <strong id="statTotalVotes">0</strong> phiếu)</p>
+                    </div>
+                    <a href="rankings.html" class="btn btn-navy btn-sm rounded-pill px-3">Xem toàn bộ Bảng xếp hạng</a>
+                </div>
+
+                <div id="voteWinnerBannerWrap"></div>
+
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-lg-7">
+                        <div class="border rounded-4 p-3 h-100 bg-white">
+                            <h3 class="h6 fw-bold mb-3">Biểu đồ số phiếu bình chọn theo dự án</h3>
+                            <div style="height: 340px;">
+                                <canvas id="voteStatsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="border rounded-4 p-3 h-100 bg-white" style="max-height: 410px; overflow-y: auto;">
+                            <h3 class="h6 fw-bold mb-3">Bảng xếp hạng Bình chọn (16 dự án)</h3>
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Hạng</th>
+                                        <th>Mã</th>
+                                        <th>Dự án</th>
+                                        <th class="text-end">Phiếu</th>
+                                        <th class="text-end">Tỷ lệ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="voteRankingTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SHEET 02 ==================== -->
+        <section id="sheet-02" class="sheet-panel"></section>
+    </main>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="globalToastContainer" style="z-index: 1080;"></div>
+    <footer class="footer-awards py-4 mt-5" id="appFooter"></footer>
+
+    <script src="lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chartjs/chart.umd.min.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

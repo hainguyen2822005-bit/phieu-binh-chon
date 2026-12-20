@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - PROJECT AWARDS</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <header class="sticky-top" id="appHeader"></header>
+
+    <main class="container my-4 flex-grow-1" id="adminMain"></main>
+
+    <!-- Edit Project Modal -->
+    <div class="modal fade" id="editProjectModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form id="editProjectForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">Chỉnh sửa Dự án</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="editProjId" />
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Mã dự án</label>
+                                <input type="text" id="editProjCode" class="form-control" required />
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label small fw-semibold">Lĩnh vực</label>
+                                <input type="text" id="editProjCat" class="form-control" required />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Tên dự án</label>
+                                <input type="text" id="editProjTitle" class="form-control" required />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Mô tả ngắn</label>
+                                <textarea id="editProjShort" class="form-control" rows="2" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Công nghệ sử dụng</label>
+                                <input type="text" id="editProjTech" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Website Demo</label>
+                                <input type="url" id="editProjDemo" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Link Mã nguồn</label>
+                                <input type="url" id="editProjRepo" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-navy">Lưu thay đổi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="globalToastContainer" style="z-index: 1080;"></div>
+    <footer class="footer-awards py-4 mt-5" id="appFooter"></footer>
+
+    <script src="lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/chartjs/chart.umd.min.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
