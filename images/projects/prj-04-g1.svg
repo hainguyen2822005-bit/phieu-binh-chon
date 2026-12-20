@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1B2A"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="460" fill="url(#gbg)"/>
+  <rect x="48" y="42" width="704" height="376" rx="20" fill="#0B1F3A" fill-opacity="0.45" stroke="#FFFFFF" stroke-opacity="0.25"/>
+  <circle cx="84" cy="76" r="7" fill="#F87171"/>
+  <circle cx="108" cy="76" r="7" fill="#FBBF24"/>
+  <circle cx="132" cy="76" r="7" fill="#34D399"/>
+  <text x="160" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">PRJ-04 — Giao diện Tổng quan Dashboard</text>
+  <rect x="80" y="120" width="200" height="110" rx="12" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.2"/>
+<rect x="300" y="120" width="200" height="110" rx="12" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.2"/>
+<rect x="520" y="120" width="200" height="110" rx="12" fill="#93C5FD" fill-opacity="0.22" stroke="#93C5FD" stroke-opacity="0.5"/>
+<rect x="80" y="250" width="640" height="145" rx="14" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.2"/>
+<polyline points="110,365 210,320 310,340 420,285 540,305 680,268" fill="none" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

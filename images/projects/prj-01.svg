@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="460" fill="url(#bg)"/>
+  <circle cx="700" cy="80" r="140" fill="#38BDF8" fill-opacity="0.14"/>
+  <circle cx="110" cy="400" r="110" fill="#FFFFFF" fill-opacity="0.06"/>
+  <g opacity="0.18" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/>
+    <line x1="0" y1="380" x2="800" y2="380"/>
+    <line x1="60" y1="0" x2="60" y2="460"/>
+    <line x1="740" y1="0" x2="740" y2="460"/>
+  </g>
+  <rect x="60" y="54" width="136" height="36" rx="18" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="128" y="78" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">PRJ-01</text>
+  <text x="214" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#DBEAFE">Du lịch &amp; Thương mại</text>
+
+  <rect x="60" y="116" width="680" height="234" rx="18" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.22"/>
+  <rect x="86" y="144" width="380" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.28"/>
+  <rect x="86" y="172" width="240" height="10" rx="5" fill="#38BDF8" fill-opacity="0.55"/>
+
+  <text x="86" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">TourManageX — Quản l&#253; Du lịch T...</text>
+  <text x="86" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#E0F2FE">ASP.NET Core, EF Core, SQLite, Boot...</text>
+
+  <rect x="86" y="302" width="110" height="26" rx="6" fill="#FFFFFF" fill-opacity="0.16"/>
+  <rect x="208" y="302" width="110" height="26" rx="6" fill="#38BDF8" fill-opacity="0.32"/>
+  <rect x="330" y="302" width="110" height="26" rx="6" fill="#FFFFFF" fill-opacity="0.16"/>
+
+  <g transform="translate(556,144)">
+    <rect width="156" height="176" rx="14" fill="#0B1F3A" fill-opacity="0.45" stroke="#FFFFFF" stroke-opacity="0.2"/>
+    <rect x="18" y="110" width="22" height="44" rx="4" fill="#38BDF8"/>
+    <rect x="50" y="84" width="22" height="70" rx="4" fill="#93C5FD"/>
+    <rect x="82" y="54" width="22" height="100" rx="4" fill="#FFFFFF"/>
+    <rect x="114" y="70" width="22" height="84" rx="4" fill="#38BDF8"/>
+    <circle cx="29" cy="36" r="10" fill="#38BDF8" fill-opacity="0.8"/>
+    <rect x="48" y="30" width="84" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.6"/>
+  </g>
+
+  <text x="60" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#BFDBFE">PROJECT AWARDS • STUDENT INNOVATION SHOWCASE</text>
+</svg>
